@@ -1,0 +1,99 @@
+# Training Pipeline Configuration
+
+dataset:
+  name: creditcard
+  source: kaggle
+  competition: creditcardfraud
+  local_path: data/raw/creditcard.csv
+
+preprocessing:
+  scaler_type: robust  # standard or robust
+  test_size: 0.3
+  random_state: 42
+
+  # SMOTE for handling imbalance
+  smote:
+    enabled: true
+    k_neighbors: 5
+    random_state: 42
+
+  # Feature scaling parameters
+  features:
+    n_features: 30  # V1-V28 + Amount + Time
+    feature_names:
+      - Time
+      - V1
+      - V2
+      - V3
+      - V4
+      - V5
+      - V6
+      - V7
+      - V8
+      - V9
+      - V10
+      - V11
+      - V12
+      - V13
+      - V14
+      - V15
+      - V16
+      - V17
+      - V18
+      - V19
+      - V20
+      - V21
+      - V22
+      - V23
+      - V24
+      - V25
+      - V26
+      - V27
+      - V28
+      - Amount
+
+training:
+  # Cross-validation
+  cv_folds: 5
+  shuffle: true
+  random_state: 42
+
+  # Model selection
+  models:
+    - logistic_regression
+    - random_forest
+    - xgboost
+    - lightgbm
+    - svm
+
+  # Hyperparameter tuning
+  tuning:
+    enabled: true
+    n_trials: 100
+    timeout: 3600  # seconds
+    n_jobs: -1
+
+evaluation:
+  # Test set evaluation
+  metrics:
+    - auc_roc
+    - auc_pr
+    - f1_score
+    - precision
+    - recall
+    - specificity
+
+  # Thresholds
+  fraud_threshold: 0.5
+
+export:
+  # Model export formats
+  formats:
+    logistic_regression: [onnx, pickle]
+    random_forest: [json, pickle]
+    xgboost: [json, pickle]
+    lightgbm: [json, pickle]
+    svm: [onnx, pickle]
+
+  output_dir: data/models
+  version: "1.0"

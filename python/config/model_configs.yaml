@@ -1,0 +1,70 @@
+# Model Hyperparameters Configuration
+
+models:
+  logistic_regression:
+    max_iter: 1000
+    solver: lbfgs
+    class_weight: balanced
+    random_state: 42
+    penalty: l2
+
+  random_forest:
+    n_estimators: 100
+    max_depth: 15
+    min_samples_split: 10
+    min_samples_leaf: 5
+    random_state: 42
+    class_weight: balanced
+
+  xgboost:
+    n_estimators: 100
+    max_depth: 7
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+    random_state: 42
+    eval_metric: aucpr
+    tree_method: hist
+
+  lightgbm:
+    n_estimators: 100
+    max_depth: 7
+    learning_rate: 0.1
+    num_leaves: 31
+    min_data_in_leaf: 20
+    random_state: 42
+    is_unbalance: true
+
+  svm:
+    kernel: rbf
+    C: 1.0
+    gamma: scale
+    class_weight: balanced
+    probability: true
+    cache_size: 500
+    random_state: 42
+
+# Hyperparameter tuning ranges
+tuning:
+  logistic_regression:
+    C: [0.001, 0.01, 0.1, 1.0, 10.0]
+    solver: [lbfgs, liblinear]
+
+  random_forest:
+    n_estimators: [50, 100, 150, 200]
+    max_depth: [10, 15, 20, None]
+    min_samples_leaf: [1, 5, 10, 20]
+
+  xgboost:
+    max_depth: [5, 7, 10, 12]
+    learning_rate: [0.01, 0.05, 0.1, 0.2]
+    n_estimators: [50, 100, 200]
+
+  lightgbm:
+    max_depth: [5, 7, 10, 12]
+    learning_rate: [0.01, 0.05, 0.1]
+    num_leaves: [20, 31, 50, 100]
+
+  svm:
+    C: [0.1, 1.0, 10.0, 100.0]
+    gamma: [0.001, 0.01, 0.1, 1.0, scale]
